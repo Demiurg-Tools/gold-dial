@@ -1,0 +1,75 @@
+{
+  "manifest_version": 3,
+  "name": "Gold Dial Theme",
+  "version": "1.0.0",
+  "description": "Graphite and gold browser theme to match the Gold Dial new tab.",
+  "theme": {
+    "colors": {
+      "frame": [
+        24,
+        27,
+        34
+      ],
+      "frame_inactive": [
+        29,
+        33,
+        41
+      ],
+      "toolbar": [
+        32,
+        36,
+        45
+      ],
+      "toolbar_text": [
+        239,
+        235,
+        224
+      ],
+      "tab_text": [
+        239,
+        235,
+        224
+      ],
+      "tab_background_text": [
+        139,
+        142,
+        152
+      ],
+      "bookmark_text": [
+        239,
+        235,
+        224
+      ],
+      "ntp_background": [
+        24,
+        27,
+        34
+      ],
+      "ntp_text": [
+        239,
+        235,
+        224
+      ],
+      "ntp_link": [
+        240,
+        192,
+        79
+      ],
+      "button_background": [
+        32,
+        36,
+        45
+      ],
+      "omnibox_background": [
+        24,
+        27,
+        34
+      ],
+      "omnibox_text": [
+        239,
+        235,
+        224
+      ]
+    }
+  }
+}

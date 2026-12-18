@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>New Tab</title>
+<link rel="icon" href="icons/icon32.png">
+<script src="boot.js"></script>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+<main>
+  <header id="top">
+  <div id="world" class="side"><button type="button" id="worldEdit" title="Choose cities">✎</button><div id="worldList"></div></div>
+  <form id="searchForm" autocomplete="off">
+    <div id="engines"></div>
+    <div class="box">
+      <div id="imgChip"><img id="imgThumb" alt=""><button type="button" id="imgClear" title="Remove image">×</button></div>
+      <input id="q" type="text" placeholder="Search or ask…  (paste an image for AI chats)">
+      <button type="submit" aria-label="Search">⏎</button>
+    </div>
+    <div id="hint"></div>
+  </form>
+  <div id="clock" class="side"><div id="time"></div><div id="date"></div></div>
+  </header>
+
+  <div id="groups"></div>
+  <div id="endZone"></div>
+  <button id="addGroup" class="ghost" hidden>+ New group</button>
+</main>
+
+<div id="toolbar">
+  <button id="settingsBtn" class="ghost">⚙ Settings</button>
+  <button id="editBtn" class="primary">✎ Edit</button>
+</div>
+
+<div id="importBar" hidden>
+  <span>Import your most visited sites from Chrome, or a bookmarks / speed dial file? Nothing leaves this device.</span>
+  <button type="button" id="ibYes" class="primary">Most visited</button>
+  <button type="button" id="ibFile" class="ghost">From file…</button>
+  <button type="button" id="ibNo" class="ghost">No thanks</button>
+</div>
+
+<dialog id="worldDlg">
+  <form method="dialog" id="worldForm">
+    <h3>World clocks</h3>
+    <div class="hint">Pick up to 6 cities. Type any time zone name (e.g. <code>Asia/Tokyo</code>) or add a preset.</div>
+    <div id="wRows"></div>
+    <select id="wPreset"></select>
+    <datalist id="tzList"></datalist>
+    <menu><button type="button" class="ghost" id="wReset">Reset</button><button type="button" class="ghost" data-close>Cancel</button><button value="ok" class="primary">Save</button></menu>
+  </form>
+</dialog>
+
+<dialog id="linkDlg">
+  <form method="dialog" id="linkForm">
+    <h3 id="linkDlgTitle">Link</h3>
+    <label>Title <input id="lTitle" required></label>
+    <label>URL <input id="lUrl" required placeholder="example.com"></label>
+    <label>Custom icon (optional — used instead of the site icon)
+      <div class="iconrow"><img id="lIconPrev" alt=""><input type="file" id="lIcon" accept="image/*"><button type="button" id="lIconClear" class="ghost">Remove</button></div>
+    </label>
+    <menu><button type="button" class="ghost" data-close>Cancel</button><button value="ok" class="primary">Save</button></menu>
+  </form>
+</dialog>
+
+<dialog id="settingsDlg">
+  <form method="dialog" id="settingsForm">
+    <h3>Settings</h3>
+    <nav id="settingsTabs">
+      <button type="button" data-tab="look" class="active">Appearance</button>
+      <button type="button" data-tab="colors">Colors</button>
+      <button type="button" data-tab="search">Search &amp; clocks</button>
+      <button type="button" data-tab="data">Data</button>
+    </nav>
+
+    <div class="spanels">
+      <section class="spanel" data-panel="look">
+        <div class="sliders">
+          <label>Logo size <output id="o_logo"></output><input type="range" id="s_logo" min="16" max="64"></label>
+          <label>Circle size <output id="o_circle"></output><input type="range" id="s_circle" min="30" max="90"></label>
+          <label>Horizontal spacing <output id="o_gapX"></output><input type="range" id="s_gapX" min="0" max="40"></label>
+          <label>Vertical spacing <output id="o_gapY"></output><input type="range" id="s_gapY" min="0" max="40"></label>
+          <label>Font <select id="s_font"></select></label>
+          <label>Font weight <select id="s_fontWeight"></select></label>
+          <label>Block spacing <output id="o_blockGap"></output><input type="range" id="s_blockGap" min="0" max="30"></label>
+          <label>Label size <output id="o_labelSize"></output><input type="range" id="s_labelSize" min="9" max="16"></label>
+          <label>Page width <output id="o_width"></output><input type="range" id="s_width" min="600" max="2400" step="20"></label>
+          <label>Columns <output id="o_cols"></output><input type="range" id="s_cols" min="1" max="6"></label>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="c_showCircle"> Circle behind logo</label>
+          <label><input type="checkbox" id="c_fullWidth"> Full screen width</label>
+          <label><input type="checkbox" id="c_labels"> Show labels</label>
+          <label><input type="checkbox" id="c_lightCircle"> Light circle (for dark logos)</label>
+          <label><input type="checkbox" id="c_groupTitles"> Show group titles</label>
+          <button type="button" id="resetUi" class="ghost" title="Reset layout and font to defaults (colors are kept)">Reset style</button>
+        </div>
+      </section>
+
+      <section class="spanel" data-panel="colors" hidden>
+        <label>Theme
+          <select id="s_theme">
+            <option value="dark">Night</option>
+            <option value="light">Day</option>
+            <option value="system">Follow system</option>
+          </select>
+        </label>
+        <h4 id="colorsHead">Colors</h4>
+        <div class="colors">
+          <label>Accent <input type="color" id="k_accent"></label>
+          <label>Background <input type="color" id="k_bg"></label>
+          <label>Panels <input type="color" id="k_panel"></label>
+          <label>Text <input type="color" id="k_text"></label>
+        </div>
+        <div class="hint">Everything else (borders, hover, dimmed text) is derived from these four. Night and Day keep separate colors.</div>
+        <div class="row three"><button type="button" id="resetColors" class="ghost">Reset colors</button></div>
+      </section>
+
+      <section class="spanel" data-panel="search" hidden>
+        <div class="checks">
+          <label><input type="checkbox" id="c_showClock"> Show clock</label>
+          <label><input type="checkbox" id="c_showWorld"> World clocks</label>
+          <button type="button" id="editCities" class="ghost">Choose cities…</button>
+        </div>
+        <h4>Search engines</h4>
+        <label class="hint">One per line: <code>Name | URL with %s</code> (Claude, ChatGPT and Gemini need no %s)
+          <textarea id="enginesText" rows="7" spellcheck="false"></textarea>
+        </label>
+        <div class="checks"><label><input type="checkbox" id="c_autoSend"> Auto-send to AI chats</label></div>
+      </section>
+
+      <section class="spanel" data-panel="data" hidden>
+        <div class="row three">
+          <button type="button" id="topSitesBtn" class="ghost" title="Import your own most visited sites from Chrome">Import sites</button>
+          <button type="button" id="exportBtn" class="ghost">⬇ Export JSON</button>
+          <button type="button" id="importBtn" class="ghost" title="Import a Gold Dial backup, or bookmarks / speed dial from another extension (HTML or JSON)">⬆ Import file</button>
+        </div>
+        <input type="file" id="importFile" accept=".json,.html,.htm,application/json,text/html" hidden>
+        <div class="hint">Everything is stored in this browser only. <em>Import sites</em> reads your own Most visited list from Chrome when you click it; <em>Import file</em> accepts a Gold Dial backup, a bookmarks export (HTML) or another speed dial's JSON.</div>
+      </section>
+    </div>
+
+    <menu><button type="button" class="ghost" data-close>Cancel</button><button value="ok" class="primary">Save</button></menu>
+  </form>
+</dialog>
+
+<script src="newtab.js"></script>
+</body>
+</html>

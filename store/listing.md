@@ -31,7 +31,7 @@ Import your most visited sites (only when you click the button), a Chrome bookma
 ★ PRIVATE
 No account, no analytics, no ads. Everything stays in your browser.
 
-A fresh install starts with one Favorites group: tacteros.com (the developer's own project), Instagram, X, TikTok, Gmail and YouTube. Remove or change any of them.
+The default Favorites group includes a link to tacteros.com, the developer's own project. You can delete it like any other link.
 
 Support and source code: https://github.com/Demiurg-Tools/gold-dial
 

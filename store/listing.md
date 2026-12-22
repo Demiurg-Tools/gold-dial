@@ -1,39 +1,39 @@
 # Chrome Web Store listing
 
 **Name:** Gold Dial
-**Category:** Productivity
+**Category:** Tools
 **Language:** English
 
 ## Short description (manifest `description`, max 132 chars)
-Fast new tab: search, AI chat shortcuts and unlimited speed-dial links in groups. Graphite and gold theme.
+Unlimited speed-dial groups, search plus Claude, ChatGPT and Gemini prompts with images, world clocks, Night and Day themes.
 
 ## Detailed description
-Gold Dial replaces your new tab page with a clean graphite-and-gold speed dial.
+Gold Dial is a new tab page for people who keep a lot of sites at hand: unlimited speed-dial links in groups, one bar for search and AI chats, world clocks, and a graphite-and-gold look you can recolor.
 
-★ UNLIMITED LINKS, ORGANISED YOUR WAY
-Group your sites by topic, drag icons between groups, reorder groups, and make any group span one column or the full width. No limit on the number of sites.
+★ UNLIMITED LINKS IN GROUPS
+No limit on the number of sites. Group them by topic, drag icons between groups, reorder groups, and give each group one column or the full width. Every group has its own "+ Add new" button next to its title.
 
-★ SEARCH + AI IN ONE BAR
-Switch between Google, Google AI Mode, Perplexity and YouTube, or add your own engines. Type a prompt — or paste a screenshot — and send it straight to Claude, ChatGPT or Gemini (you need to be logged in to those sites).
-
-★ SHARP ICONS
-Icons are fetched in high resolution, with a Chrome-cache fallback. Not happy with one? Upload your own for any link.
+★ ONE BAR FOR SEARCH AND AI
+Pick Google, Google AI Mode, Perplexity or YouTube, or add your own engine. Type a prompt, or paste a screenshot, and send it to Claude, ChatGPT or Gemini. You need to be logged in to those sites. Your prompt goes straight to the site you chose and nowhere else.
 
 ★ CLOCKS
-A big local clock (24h) plus world clocks. Pick your own cities.
+A large local clock in 24-hour time plus up to six world clocks. Choose cities from the presets or any time zone.
 
-★ MAKE IT YOURS
-Night, Day or follow-the-system theme, your own accent/background/text colors, 14 fonts, icon and circle size, spacing, columns, page width and labels — all adjustable live in Settings.
+★ NIGHT, DAY OR FOLLOW YOUR SYSTEM
+Graphite and gold at night, graphite on light grey by day, or let your system decide. Set your own accent, background, panel and text colors, pick from 14 fonts, and adjust icon size, spacing, columns and page width live in Settings.
 
-★ MOVE IN EASILY
-Import your Chrome most-visited sites, a bookmarks export, or the export of another speed dial.
+★ CRISP ICONS
+High-resolution site icons with a fallback to Chrome's own, or upload an icon for any link.
 
-★ PRIVATE BY DESIGN
-No account, no analytics, no ads. Everything is stored locally in your browser. Export or import your whole setup as JSON.
+★ EASY TO MOVE IN
+Import your most visited sites (only when you click the button), a Chrome bookmarks export, or the export of another speed dial. Back up or restore everything as JSON.
 
-Optional: import your most visited sites from Chrome with one click (only when you ask).
+★ PRIVATE
+No account, no analytics, no ads. Everything stays in your browser.
 
-A fresh install starts with one Favorites group: tacteros.com (the developer's own project), Instagram, X, TikTok, Gmail and YouTube. Delete or change any of them. The theme follows your system (Night or Day) until you pick one.
+A fresh install starts with one Favorites group: tacteros.com (the developer's own project), Instagram, X, TikTok, Gmail and YouTube. Remove or change any of them.
+
+Support and source code: https://github.com/Demiurg-Tools/gold-dial
 
 ## Single purpose
 Replace the new tab page with a customisable speed dial and search bar.

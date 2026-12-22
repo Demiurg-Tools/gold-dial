@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.3
+- New short description (manifest) and a rewritten store description
+
 ## 1.3.2
 - "+ Add new" button moved next to each group title (frees a slot in every row); empty groups show "No links yet"
 - All corner radii are now 4 px

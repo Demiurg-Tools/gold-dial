@@ -1,7 +1,7 @@
 const KEY = 'dial_v2';
 const DEFAULT_UI = { logo: 36, circle: 52, gapX: 4, gapY: 6, blockGap: 10, font: 'verdana', fontWeight: 700, labelSize: 12, width: 1200, fullWidth: false, cols: 2,
                      showCircle: true, lightCircle: false, labels: true, groupTitles: true, showClock: true, showWorld: true,
-                     theme: 'dark', colors: { dark: {}, light: {} } };
+                     theme: 'system', colors: { dark: {}, light: {} } };
 const DEFAULTS = {
   engine: 'Google',
   engines: [
@@ -26,22 +26,11 @@ const DEFAULTS = {
   groups: [
     { id: 'g1', title: 'Favorites', links: [
       { id: 'l0', title: 'Tacteros',  url: 'https://tacteros.com' },
-      { id: 'l1', title: 'Google',    url: 'https://www.google.com' },
-      { id: 'l2', title: 'YouTube',   url: 'https://www.youtube.com' },
-      { id: 'l3', title: 'Gmail',     url: 'https://mail.google.com' },
-      { id: 'l4', title: 'Maps',      url: 'https://maps.google.com' },
-      { id: 'l5', title: 'Wikipedia', url: 'https://www.wikipedia.org' }
-    ]},
-    { id: 'g2', title: 'Dev', links: [
-      { id: 'l6', title: 'GitHub',         url: 'https://github.com' },
-      { id: 'l7', title: 'Stack Overflow', url: 'https://stackoverflow.com' },
-      { id: 'l8', title: 'MDN',            url: 'https://developer.mozilla.org' }
-    ]},
-    { id: 'g3', title: 'AI', links: [
-      { id: 'l9',  title: 'ChatGPT',    url: 'https://chatgpt.com' },
-      { id: 'l10', title: 'Claude',     url: 'https://claude.ai' },
-      { id: 'l11', title: 'Gemini',     url: 'https://gemini.google.com' },
-      { id: 'l12', title: 'Perplexity', url: 'https://www.perplexity.ai' }
+      { id: 'l1', title: 'Instagram', url: 'https://www.instagram.com' },
+      { id: 'l2', title: 'X',         url: 'https://x.com' },
+      { id: 'l3', title: 'TikTok',    url: 'https://www.tiktok.com' },
+      { id: 'l4', title: 'Gmail',     url: 'https://mail.google.com' },
+      { id: 'l5', title: 'YouTube',   url: 'https://www.youtube.com' }
     ]}
   ]
 };
@@ -316,14 +305,15 @@ function tile(g, l) {
 }
 
 function groupEl(g) {
-  const grid = h('div', { class: 'grid' }, g.links.map(l => tile(g, l)),
-    h('a', { class: 'tile add', href: '#', onclick: e => { e.preventDefault(); openLinkDlg(g.id); } },
-      h('div', { class: 'icon' }, '+'), h('span', { class: 'name' }, 'Add')));
+  const grid = h('div', { class: g.links.length ? 'grid' : 'grid empty' }, g.links.map(l => tile(g, l)),
+    g.links.length ? [] : h('span', { class: 'hint-empty' }, 'No links yet'));
 
   const handle = h('span', { class: 'handle', draggable: true, title: 'Drag to reorder groups' }, '⠿');
   const cols = data.ui.cols, span = Math.min(g.span || 1, cols);
   const sec = h('section', { class: 'group', 'data-id': g.id, style: `grid-column:span ${span}` },
-    h('h2', {}, handle, h('span', { class: 'title' }, g.title), h('span', { class: 'count' }, String(g.links.length)), h('span', { class: 'sp' }),
+    h('h2', {}, handle, h('span', { class: 'title' }, g.title), h('span', { class: 'count' }, String(g.links.length)),
+      h('button', { class: 'addbtn', type: 'button', title: 'Add a new link to this group', onclick: () => openLinkDlg(g.id) }, '+ Add new'),
+      h('span', { class: 'sp' }),
       h('button', { class: 'gbtn ghost', type: 'button', title: 'Group width: click to cycle',
         onclick: () => { g.span = span >= cols ? 1 : span + 1; save(); render(); } }, span >= cols ? 'full width' : `width ${span}/${cols}`),
       h('button', { class: 'gbtn ghost', type: 'button', onclick: () => {

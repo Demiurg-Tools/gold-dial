@@ -11,9 +11,9 @@ const store = {};
 window.chrome = { runtime: { getURL: p => 'https://stub.local' + p, id: 'x' },
   storage: { local: { get: async k => { const o = {}; (Array.isArray(k) ? k : [k]).forEach(x => { if (x in store) o[x] = store[x]; }); return o; },
                       set: async o => Object.assign(store, o), remove: async () => {} } },
-  topSites: { get: async () => [{ url: 'https://example.org/a', title: '(2) Example - Home' }, { url: 'https://github.com/x', title: 'GitHub' }] } };
+  topSites: { get: async () => [{ url: 'https://example.org/a', title: '(2) Example - Home' }, { url: 'https://www.youtube.com/x', title: 'YouTube' }] } };
 """
-BOOKMARKS = '<!DOCTYPE NETSCAPE-Bookmark-file-1><DL><p><DT><H3>Work stuff</H3><DL><p><DT><A HREF="https://example.com/a">Example A</A><DT><A HREF="https://github.com/">GitHub</A></DL><p><DT><A HREF="https://loose.example/">Loose</A></DL><p>'
+BOOKMARKS = '<!DOCTYPE NETSCAPE-Bookmark-file-1><DL><p><DT><H3>Work stuff</H3><DL><p><DT><A HREF="https://example.com/a">Example A</A><DT><A HREF="https://www.youtube.com/">YouTube</A></DL><p><DT><A HREF="https://loose.example/">Loose</A></DL><p>'
 OTHER_JSON = '{"dials":[{"name":"Music","items":[{"title":"Spot","url":"https://open.spotify.com/"}]}]}'
 fails = []
 def check(name, cond, extra=""):
@@ -30,11 +30,18 @@ async def main():
         async def nope(r): await r.fulfill(status=404)
         await pg.route("https://stub.local/**", nope); await pg.route("https://t1.gstatic.com/**", nope)
         pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))
+        await pg.emulate_media(color_scheme="dark")
         await pg.add_init_script(STUB)
         await pg.goto(PAGE.as_uri()); await pg.wait_for_timeout(500)
 
         titles = await pg.evaluate("[...document.querySelectorAll('.group .title')].map(x => x.textContent)")
-        check("default groups render", titles[:3] == ["Favorites", "Dev", "AI"], titles)
+        check("default: one Favorites group", titles == ["Favorites"], titles)
+        names6 = await pg.evaluate("[...document.querySelectorAll('.group .tile[data-id] .name')].map(x => x.textContent)")
+        check("default favorites are the six short-list sites", names6 == ["Tacteros", "Instagram", "X", "TikTok", "Gmail", "YouTube"], names6)
+        th0 = await pg.evaluate("data.ui.theme")
+        check("default theme follows the system", th0 == "system", th0)
+        await pg.evaluate("""data.groups.push({id:'t1',title:'Dev',links:[{id:'t1a',title:'A',url:'https://a.test'},{id:'t1b',title:'B',url:'https://b.test'}]},{id:'t2',title:'AI',links:[{id:'t2a',title:'C',url:'https://c.test'}]}); render()""")
+        await pg.wait_for_timeout(150)
         first = await pg.evaluate("document.querySelector('.group .tile[data-id] .name').textContent")
         check("Tacteros is the first favorite", first == "Tacteros", first)
         t = await pg.evaluate("document.querySelector('#time').textContent")
@@ -57,7 +64,7 @@ async def main():
         imp = await pg.evaluate("data.groups.find(g => g.title === 'Imported')?.links.map(l => l.title)")
         check("top-sites import dedupes and cleans titles", imp == ["Example"], imp)
 
-        await pg.click(".group .tile.add"); await pg.fill("#lTitle", "Enter Test"); await pg.fill("#lUrl", "enter.test"); await pg.press("#lUrl", "Enter")
+        await pg.click(".group .addbtn"); await pg.fill("#lTitle", "Enter Test"); await pg.fill("#lUrl", "enter.test"); await pg.press("#lUrl", "Enter")
         await pg.wait_for_timeout(200)
         saved = await pg.evaluate("[document.querySelector('#linkDlg').open, [...document.querySelectorAll('.name')].some(n => n.textContent === 'Enter Test')]")
         check("Enter saves the link dialog", saved == [False, True], saved)
@@ -96,9 +103,10 @@ async def main():
         check("custom accent color applies live", ac == "#2255cc", ac)
         await pg.emulate_media(color_scheme="light")
         await pg.select_option("#s_theme", "system")
+        await pg.wait_for_timeout(250)
         sysm = await pg.evaluate("document.documentElement.dataset.theme")
         await pg.emulate_media(color_scheme="dark")
-        await pg.wait_for_timeout(100)
+        await pg.wait_for_timeout(300)
         sysd = await pg.evaluate("document.documentElement.dataset.theme")
         check("Follow system switches with the OS setting", (sysm, sysd) == ("light", "dark"), (sysm, sysd))
         await pg.click('#settingsTabs [data-tab=look]')

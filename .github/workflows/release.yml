@@ -21,4 +21,6 @@ jobs:
       - name: Publish release with the extension archive
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "${GITHUB_REF_NAME}" releases/gold-dial-*.zip --generate-notes --title "Gold Dial ${GITHUB_REF_NAME#v}"
+        run: |
+          gh release delete "${GITHUB_REF_NAME}" --yes || true
+          gh release create "${GITHUB_REF_NAME}" releases/gold-dial-*.zip --generate-notes --title "Gold Dial ${GITHUB_REF_NAME#v}"

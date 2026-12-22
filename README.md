@@ -1,6 +1,6 @@
 # Gold Dial
 
-[![CI](https://github.com/Demiurg-Tools/gold-dial/actions/workflows/ci.yml/badge.svg)](https://github.com/Demiurg-Tools/gold-dial/actions/workflows/ci.yml)
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Gold%20Dial-f0c04f?logo=googlechrome&logoColor=white&labelColor=1a1d24)](https://chromewebstore.google.com/detail/gold-dial/lokifofoafmnmkkcbnikfmeefdpkckbb) [![CI](https://github.com/Demiurg-Tools/gold-dial/actions/workflows/ci.yml/badge.svg)](https://github.com/Demiurg-Tools/gold-dial/actions/workflows/ci.yml)
 
 ![Gold Dial](store/screenshots/1-main.png)
 
@@ -18,7 +18,9 @@ A fast, offline-friendly Chrome new tab page in graphite and gold.
 - No accounts, no analytics. Data stays in `chrome.storage.local` ([privacy policy](PRIVACY.md))
 
 ## Install
-Download the latest archive from [Releases](../../releases/latest) (or `releases/` in this repo), unzip, open `chrome://extensions`, enable **Developer mode**, **Load unpacked**. Details and troubleshooting: [docs/INSTALL.md](docs/INSTALL.md). Publishing to the Chrome Web Store: [docs/PUBLISHING.md](docs/PUBLISHING.md).
+**Chrome Web Store:** [Gold Dial](https://chromewebstore.google.com/detail/gold-dial/lokifofoafmnmkkcbnikfmeefdpkckbb) — click *Add to Chrome*.
+
+**From source / archive:** Download the latest archive from [Releases](../../releases/latest) (or `releases/` in this repo), unzip, open `chrome://extensions`, enable **Developer mode**, **Load unpacked**. Details and troubleshooting: [docs/INSTALL.md](docs/INSTALL.md). Publishing to the Chrome Web Store: [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
 ## Repository layout
 | Path | What |

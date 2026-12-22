@@ -33,7 +33,7 @@ No account, no analytics, no ads. Everything is stored locally in your browser. 
 
 Optional: import your most visited sites from Chrome with one click (only when you ask).
 
-The default Favorites group includes a link to tacteros.com, the developer's own project. You can delete it like any other link.
+A fresh install starts with one Favorites group: tacteros.com (the developer's own project), Instagram, X, TikTok, Gmail and YouTube. Delete or change any of them. The theme follows your system (Night or Day) until you pick one.
 
 ## Single purpose
 Replace the new tab page with a customisable speed dial and search bar.

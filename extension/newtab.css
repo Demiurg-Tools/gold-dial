@@ -5,7 +5,7 @@
   --text:#efebe0; --dim:#8b8e98;
   --gold:#f0c04f; --gold2:#f0c04f; --on-gold:#16181d;
   --gold-a1:color-mix(in srgb,var(--gold) 7%,transparent); --gold-a2:color-mix(in srgb,var(--gold) 16%,transparent); --gold-a3:color-mix(in srgb,var(--gold) 35%,transparent);
-  --r:8px; --bar:46px; --btn-w:120px; --ff:Verdana,Geneva,'DejaVu Sans',sans-serif; --fw:700;
+  --r:4px; --bar:46px; --btn-w:120px; --ff:Verdana,Geneva,'DejaVu Sans',sans-serif; --fw:700;
   --bgap:10px; --logo:36px; --circle:52px; --gx:4px; --gy:6px; --label:12px; --width:1200px; --cols:2; --tw:72px;
 }
 /* Day theme: graphite on light grey, no gold (Night is the :root default). Values mirror themeVars('light') in newtab.js. */
@@ -33,7 +33,7 @@ button.ghost:hover{color:var(--gold);border-color:var(--gold-a3)}
 /* top row: world clocks | search | local clock — outer edges line up with the link groups */
 #top{--side:224px;display:grid;grid-template-columns:var(--side) minmax(0,1fr) var(--side);column-gap:14px;align-items:stretch;margin-bottom:38px}
 #searchForm{position:relative;grid-column:2;grid-row:1}
-.side{position:relative;box-sizing:border-box;padding:10px 16px;background:var(--panel);border:1px solid var(--gold);border-radius:var(--r);color:var(--gold);white-space:nowrap;min-width:0}
+.side{position:relative;box-sizing:border-box;padding:10px 16px;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);color:var(--gold);white-space:nowrap;min-width:0}
 #world{grid-column:1;grid-row:1}
 #clock{grid-column:3;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1}
 #time{font-size:38px}
@@ -42,7 +42,7 @@ button.ghost:hover{color:var(--gold);border-color:var(--gold-a3)}
 #worldList .wr{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 #worldList .l{color:var(--dim);overflow:hidden;text-overflow:ellipsis}
 #worldList .t{color:var(--gold);flex:none}
-#worldEdit{position:absolute;top:-9px;right:-9px;width:22px;height:22px;padding:0;border-radius:4px;font-size:12px;line-height:1;background:var(--panel2);color:var(--gold);border:1px solid var(--gold);opacity:0;transition:opacity .15s}
+#worldEdit{position:absolute;top:-9px;right:-9px;width:22px;height:22px;padding:0;border-radius:var(--r);font-size:12px;line-height:1;background:var(--panel2);color:var(--gold);border:1px solid var(--gold);opacity:0;transition:opacity .15s}
 #world:hover #worldEdit,#worldEdit:focus-visible,body.editing #worldEdit{opacity:1}
 #worldEdit:hover{background:var(--warm);filter:none}
 body.no-clock #clock,body.no-world #world{visibility:hidden}
@@ -84,6 +84,10 @@ body.no-clock.no-world #searchForm{grid-column:1}
 .group h2{display:flex;align-items:center;gap:10px;margin:0 0 2px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
 .group h2 .count{color:var(--dim);letter-spacing:0;font-size:11px;padding:1px 8px;border-radius:var(--r);background:var(--panel)}
 .group h2 .sp{flex:1}
+.group h2 .addbtn{display:inline-flex;align-items:center;gap:4px;padding:2px 10px;font-size:11px;letter-spacing:0;text-transform:none;line-height:1.4;background:transparent;color:var(--dim);border:1px solid var(--line);border-radius:var(--r);transition:.15s}
+.group h2 .addbtn:hover{color:var(--gold);border-color:var(--gold);background:var(--gold-a1)}
+body.no-titles .group h2 .addbtn{margin-left:auto}
+.grid.empty{min-height:34px;align-items:center}.grid .hint-empty{color:var(--dim);font-size:12px;padding:4px 6px}
 body.no-titles .group h2 .title,body.no-titles .group h2 .count{display:none}
 .group h2 .gbtn{display:none;padding:2px 9px;font-size:11px;letter-spacing:0;text-transform:none}
 .editing .group h2 .gbtn{display:inline-block}
@@ -101,15 +105,11 @@ body.light-circle .icon{background:#f3efe4}
 body.no-circle .icon{background:transparent;box-shadow:none;overflow:visible;width:var(--logo);height:var(--logo)}
 .name{max-width:100%;font-size:var(--label);color:color-mix(in srgb,var(--text) 92%,var(--bg));text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.no-labels .name{display:none}
-.tile.add .icon{background:transparent;border:1.5px dashed color-mix(in srgb,var(--line),var(--text) 14%);color:var(--dim);font-size:22px;box-shadow:none}
-body.no-circle .tile.add .icon{width:var(--circle);height:var(--circle)}
-.tile.add{opacity:.45}.tile.add:hover{opacity:1;background:none}
-.tile.add:hover .icon{border-color:var(--gold);color:var(--gold);box-shadow:none;transform:none}
-.tile .tbtn{display:none;position:absolute;top:2px;width:20px;height:20px;padding:0;border-radius:4px;font-size:12px;line-height:18px;text-align:center;background:var(--bg);color:var(--text);border:1px solid var(--line);z-index:2}
+.tile .tbtn{display:none;position:absolute;top:2px;width:20px;height:20px;padding:0;border-radius:var(--r);font-size:12px;line-height:18px;text-align:center;background:var(--bg);color:var(--text);border:1px solid var(--line);z-index:2}
 .tile .tbtn.edit{left:2px}.tile .tbtn.del{right:2px}
 .tile .tbtn:hover{color:var(--gold);filter:none}
 .editing .tile .tbtn{display:block}
-.tile{cursor:grab}.tile.add{cursor:pointer}
+.tile{cursor:grab}
 .tile.dragging{opacity:.3}
 .tile.over{border-left-color:var(--gold);background:var(--gold-a1)}
 
@@ -152,7 +152,7 @@ code{background:var(--bg);padding:1px 6px;border-radius:var(--r);color:var(--tex
 #wRows{margin:12px 0}
 .wrow{display:grid;grid-template-columns:1fr 1.3fr 32px;gap:8px;margin-bottom:8px}
 dialog .wrow input:not([type=range]):not([type=checkbox]){margin-top:0}
-.wrow button{width:32px;height:auto;padding:0;border-radius:4px;background:var(--panel2);color:var(--dim)}
+.wrow button{width:32px;height:auto;padding:0;border-radius:var(--r);background:var(--panel2);color:var(--dim)}
 .wrow button:hover{color:var(--gold)}
 #worldDlg .hint{color:var(--dim);font-size:12px}
 
@@ -168,7 +168,7 @@ dialog .wrow input:not([type=range]):not([type=checkbox]){margin-top:0}
 .colors label{margin:0}
 dialog input[type=color]{display:block;width:100%;height:40px;margin-top:6px;padding:3px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);cursor:pointer}
 dialog input[type=color]::-webkit-color-swatch-wrapper{padding:0}
-dialog input[type=color]::-webkit-color-swatch{border:0;border-radius:5px}
+dialog input[type=color]::-webkit-color-swatch{border:0;border-radius:var(--r)}
 .spanel .hint{color:var(--dim);font-size:12px;margin:10px 0}
 dialog .row.three{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 dialog .row.three button{width:100%}

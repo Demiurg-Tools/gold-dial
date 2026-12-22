@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.2
+- "+ Add new" button moved next to each group title (frees a slot in every row); empty groups show "No links yet"
+- All corner radii are now 4 px
+- Fresh installs: a single Favorites group with six links (Tacteros, Instagram, X, TikTok, Gmail, YouTube) instead of the long preset list; theme follows the system by default (existing users keep their settings)
+- Clock blocks (world clocks, main clock) use the normal border instead of a gold one
+
 ## 1.3.1
 - Day theme is now graphite on light grey (no gold); gold stays in Night and can be picked as a custom accent
 
